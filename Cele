@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reguła Dnia — Dziennik Postanowień</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (nagłówki i łacina) oraz EB Garamond (treść) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgund: {
+                            DEFAULT: '#6b141a',
+                            dark: '#4d0d12',
+                            light: '#822026',
+                        },
+                        pergamin: {
+                            DEFAULT: '#f6f1e6',
+                            dark: '#ebe2cf',
+                            card: '#faf6ee',
+                        },
+                        zloto: {
+                            DEFAULT: '#b8933e',
+                            light: '#d1b063',
+                            dark: '#917128',
+                        },
+                        sepia: {
+                            DEFAULT: '#211a14',
+                            muted: '#594b3e',
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'Georgia', 'serif'],
+                        garamond: ['"EB Garamond"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ebe2cf;
+            background-image: 
+                radial-gradient(rgba(107, 20, 26, 0.04) 1px, transparent 0),
+                radial-gradient(rgba(184, 147, 62, 0.06) 1px, transparent 0);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            color: #211a14;
+            font-family: 'EB Garamond', Georgia, serif;
+        }
+
+        /* Podwójne obramowanie w stylu mszału rzymskiego */
+        .missal-frame {
+            background-color: #f6f1e6;
+            border: 2px solid #6b141a;
+            outline: 2px solid #b8933e;
+            outline-offset: 4px;
+            box-shadow: 0 12px 35px rgba(33, 26, 20, 0.14), inset 0 0 60px rgba(184, 147, 62, 0.08);
+        }
+
+        .missal-inner-border {
+            border: 1px solid rgba(184, 147, 62, 0.55);
+        }
+
+        /* Ozdobna czapka inicjału (Rubryka) */
+        .rubric-text {
+            color: #6b141a;
+        }
+
+        /* Niestandardowy checkbox w formie krzyża/pieczęci */
+        .goal-check-btn {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .goal-check-btn:hover {
+            transform: scale(1.06);
+        }
+
+        /* Stylizacja suwaka przewijania */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ebe2cf;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b8933e;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b141a;
+        }
+
+        /* Płynne pojawianie się elementów */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:px-6 md:py-10 flex flex-col items-center">
+
+    <!-- Główna karta w stylu strony mszału -->
+    <main class="w-full max-w-3xl missal-frame rounded-sm p-2 sm:p-3">
+        <div class="missal-inner-border p-4 sm:p-8 md:p-10 relative">
+
+            <!-- Narożne ornamenty SVG -->
+            <div class="hidden sm:block absolute top-2 left-2 text-zloto opacity-70 pointer-events-none">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M2 22V2h20M6 18V6h12"/>
+                </svg>
+            </div>
+            <div class="hidden sm:block absolute top-2 right-2 text-zloto opacity-70 pointer-events-none transform rotate-90">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M2 22V2h20M6 18V6h12"/>
+                </svg>
+            </div>
+            <div class="hidden sm:block absolute bottom-2 left-2 text-zloto opacity-70 pointer-events-none transform -rotate-90">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M2 22V2h20M6 18V6h12"/>
+                </svg>
+            </div>
+            <div class="hidden sm:block absolute bottom-2 right-2 text-zloto opacity-70 pointer-events-none transform rotate-180">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M2 22V2h20M6 18V6h12"/>
+                </svg>
+            </div>
+
+            <!-- Nagłówek z krzyżem i łacińskim mottem -->
+            <header class="text-center mb-6 sm:mb-8">
+                <!-- Krzyż łaciński z ornamentem -->
+                <div class="flex justify-center items-center gap-3 mb-2 text-burgund">
+                    <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-zloto"></span>
+                    <svg class="w-7 h-7" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M14.5 2h3v9.5H27v3h-9.5V30h-3V14.5H5v-3h9.5V2z"/>
+                        <circle cx="16" cy="13" r="1.5" fill="#f6f1e6"/>
+                    </svg>
+                    <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-zloto"></span>
+                </div>
+
+                <h1 class="font-cinzel text-2xl sm:text-4xl font-bold tracking-widest text-burgund uppercase">
+                    Reguła Dnia
+                </h1>
+                
+                <!-- Motto dnia -->
+                <div class="mt-2 min-h-[3.2rem] flex flex-col justify-center">
+                    <p id="motto-latin" class="font-cinzel text-sm sm:text-base tracking-wider text-zloto-dark font-semibold italic">
+                        Ora et labora
+                    </p>
+                    <p id="motto-polish" class="text-sm sm:text-base text-sepia-muted italic">
+                        „Módl się i pracuj”
+                    </p>
+                </div>
+            </header>
+
+            <!-- Nawigacja po datach -->
+            <section class="bg-pergamin-dark/60 border border-zloto/50 rounded-sm p-3 sm:p-4 mb-6">
+                <div class="flex items-center justify-between gap-2">
+                    <button id="prev-day-btn" title="Poprzedni dzień"
+                        class="flex items-center justify-center px-3 py-2 border border-burgund/40 bg-pergamin-card hover:bg-burgund hover:text-pergamin text-burgund rounded-sm transition-colors text-sm font-cinzel">
+                        <span class="mr-1">←</span> <span class="hidden sm:inline">Poprzedni</span>
+                    </button>
+
+                    <div class="text-center flex-1 px-2">
+                        <div id="current-date-display" class="font-cinzel text-base sm:text-xl font-bold text-sepia">
+                            <!-- Wypełniane przez JS -->
+                        </div>
+                        <div id="liturgical-day-label" class="text-xs sm:text-sm rubric-text font-medium italic mt-0.5">
+                            <!-- Wypełniane przez JS -->
+                        </div>
+                    </div>
+
+                    <button id="next-day-btn" title="Następny dzień"
+                        class="flex items-center justify-center px-3 py-2 border border-burgund/40 bg-pergamin-card hover:bg-burgund hover:text-pergamin text-burgund rounded-sm transition-colors text-sm font-cinzel">
+                        <span class="hidden sm:inline">Następny</span> <span class="ml-1">→</span>
+                    </button>
+                </div>
+                <div class="text-center mt-2">
+                    <button id="today-btn" class="text-xs font-cinzel uppercase tracking-wider text-burgund hover:text-zloto-dark underline underline-offset-4 transition-colors">
+                        Powrót do dzisiejszego dnia
+                    </button>
+                </div>
+            </section>
+
+            <!-- Licznik i pasek postępu -->
+            <section class="mb-7">
+                <div class="flex justify-between items-end mb-2">
+                    <span class="font-cinzel text-xs sm:text-sm uppercase tracking-wider text-sepia-muted">
+                        Postęp postanowień
+                    </span>
+                    <span id="progress-text" class="text-base sm:text-lg font-semibold text-burgund">
+                        Wykonano 0 z 0 postanowień
+                    </span>
+                </div>
+                <div class="w-full h-3 bg-pergamin-dark border border-zloto/60 rounded-full overflow-hidden p-[1px]">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-burgund-dark via-burgund to-zloto rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+                </div>
+            </section>
+
+            <!-- Formularz dodawania nowego postanowienia -->
+            <section class="mb-8 bg-pergamin-card border border-zloto/50 p-4 rounded-sm shadow-sm">
+                <h2 class="font-cinzel text-sm uppercase tracking-wider text-burgund mb-3 flex items-center gap-2">
+                    <span class="text-zloto">✠</span> Nowe postanowienie
+                </h2>
+                <form id="add-goal-form" class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="goal-title-input" placeholder="Np. Różaniec święty, godzina skupienia..." required
+                        class="flex-1 bg-pergamin border border-zloto/60 rounded-sm px-3 py-2 text-base text-sepia placeholder-sepia-muted/60 focus:outline-none focus:border-burgund focus:ring-1 focus:ring-burgund">
+                    
+                    <select id="goal-category-input"
+                        class="bg-pergamin border border-zloto/60 rounded-sm px-3 py-2 text-base text-sepia focus:outline-none focus:border-burgund focus:ring-1 focus:ring-burgund">
+                        <option value="Modlitwa">Modlitwa</option>
+                        <option value="Praca/Nauka">Praca / Nauka</option>
+                        <option value="Uczynki miłosierdzia">Uczynki miłosierdzia</option>
+                        <option value="Umartwienie/Ciało">Umartwienie / Ciało</option>
+                        <option value="Inne">Inne</option>
+                    </select>
+
+                    <button type="submit"
+                        class="bg-burgund hover:bg-burgund-dark text-pergamin font-cinzel text-sm uppercase tracking-wider px-5 py-2 rounded-sm border border-zloto/60 transition-colors shadow-sm whitespace-nowrap">
+                        Dodaj
+                    </button>
+                </form>
+            </section>
+
+            <!-- Lista postanowień -->
+            <section class="mb-8">
+                <div class="flex items-center justify-between border-b border-zloto/50 pb-2 mb-4">
+                    <h2 class="font-cinzel text-base sm:text-lg font-bold text-burgund uppercase tracking-wider">
+                        Reguła na dzień dzisiejszy
+                    </h2>
+                    <!-- Filtr kategorii -->
+                    <select id="filter-category" class="bg-transparent text-xs sm:text-sm font-cinzel text-sepia-muted border border-zloto/40 rounded-sm px-2 py-1 focus:outline-none focus:border-burgund">
+                        <option value="Wszystkie">Wszystkie kategorie</option>
+                        <option value="Modlitwa">Modlitwa</option>
+                        <option value="Praca/Nauka">Praca / Nauka</option>
+                        <option value="Uczynki miłosierdzia">Uczynki miłosierdzia</option>
+                        <option value="Umartwienie/Ciało">Umartwienie / Ciało</option>
+                        <option value="Inne">Inne</option>
+                    </select>
+                </div>
+
+                <div id="goals-list" class="space-y-3">
+                    <!-- Wypełniane dynamicznie przez JS -->
+                </div>
+
+                <!-- Stan pustej listy -->
+                <div id="empty-state" class="hidden text-center py-8 border border-dashed border-zloto/50 rounded-sm bg-pergamin-card/50">
+                    <p class="text-sepia-muted italic text-lg">Brak zapisanych postanowień w tej kategorii.</p>
+                    <p class="text-sm text-sepia-muted/80 mt-1">Dodaj nowe postanowienie powyżej, aby rozpocząć.</p>
+                </div>
+            </section>
+
+            <!-- Separator krzyżowy -->
+            <div class="flex items-center justify-center gap-4 my-8 text-zloto">
+                <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-zloto/70"></span>
+                <span class="text-burgund text-xl">✠</span>
+                <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-zloto/70"></span>
+            </div>
+
+            <!-- Wieczorny rachunek sumienia / Notatka dnia -->
+            <section class="bg-pergamin-card border border-zloto/60 rounded-sm p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h2 class="font-cinzel text-base sm:text-lg font-bold text-burgund uppercase tracking-wider">
+                        Wieczorny rachunek sumienia
+                    </h2>
+                    <span id="note-save-status" class="text-xs italic text-sepia-muted opacity-0 transition-opacity duration-300">
+                        Zapisano w księdze
+                    </span>
+                </div>
+                <p class="text-sm text-sepia-muted italic mb-3">
+                    Za co dziś dziękować Bogu? Gdzie zawiodła moja wola? Jakie postanowienie poprawy podejmuję na jutro?
+                </p>
+                <textarea id="daily-note" rows="4" placeholder="Zapisz swoje refleksje z dzisiejszego dnia..."
+                    class="w-full bg-pergamin border border-zloto/50 rounded-sm p-3 text-base text-sepia leading-relaxed placeholder-sepia-muted/50 focus:outline-none focus:border-burgund focus:ring-1 focus:ring-burgund resize-y"></textarea>
+            </section>
+
+            <!-- Stopka -->
+            <footer class="mt-8 pt-4 border-t border-zloto/40 text-center">
+                <p class="font-cinzel text-xs tracking-widest text-sepia-muted uppercase">
+                    Ad maiorem Dei gloriam
+                </p>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Modal edycji postanowienia (bez użycia alert/prompt) -->
+    <div id="edit-modal" class="fixed inset-0 bg-sepia/60 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
+        <div class="w-full max-w-md missal-frame rounded-sm p-1.5 animate-fade-in">
+            <div class="missal-inner-border bg-pergamin p-6">
+                <h3 class="font-cinzel text-lg font-bold text-burgund uppercase tracking-wider mb-4 border-b border-zloto/40 pb-2">
+                    Edytuj postanowienie
+                </h3>
+                <form id="edit-goal-form" class="space-y-4">
+                    <input type="hidden" id="edit-goal-id">
+                    <div>
+                        <label class="block font-cinzel text-xs uppercase tracking-wider text-sepia-muted mb-1">Treść</label>
+                        <input type="text" id="edit-goal-title" required
+                            class="w-full bg-pergamin-card border border-zloto/60 rounded-sm px-3 py-2 text-base text-sepia focus:outline-none focus:border-burgund">
+                    </div>
+                    <div>
+                        <label class="block font-cinzel text-xs uppercase tracking-wider text-sepia-muted mb-1">Kategoria</label>
+                        <select id="edit-goal-category"
+                            class="w-full bg-pergamin-card border border-zloto/60 rounded-sm px-3 py-2 text-base text-sepia focus:outline-none focus:border-burgund">
+                            <option value="Modlitwa">Modlitwa</option>
+                            <option value="Praca/Nauka">Praca / Nauka</option>
+                            <option value="Uczynki miłosierdzia">Uczynki miłosierdzia</option>
+                            <option value="Umartwienie/Ciało">Umartwienie / Ciało</option>
+                            <option value="Inne">Inne</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-end gap-3 pt-2">
+                        <button type="button" id="cancel-edit-btn"
+                            class="px-4 py-2 border border-zloto/60 text-sepia-muted hover:text-sepia font-cinzel text-xs uppercase tracking-wider rounded-sm transition-colors">
+                            Anuluj
+                        </button>
+                        <button type="submit"
+                            class="px-5 py-2 bg-burgund hover:bg-burgund-dark text-pergamin font-cinzel text-xs uppercase tracking-wider rounded-sm border border-zloto/60 transition-colors">
+                            Zapisz zmiany
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal potwierdzenia usunięcia -->
+    <div id="delete-modal" class="fixed inset-0 bg-sepia/60 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
+        <div class="w-full max-w-sm missal-frame rounded-sm p-1.5 animate-fade-in">
+            <div class="missal-inner-border bg-pergamin p-6 text-center">
+                <span class="text-burgund text-2xl block mb-2">✠</span>
+                <h3 class="font-cinzel text-base font-bold text-burgund uppercase tracking-wider mb-2">
+                    Usunąć postanowienie?
+                </h3>
+                <p id="delete-goal-name" class="text-sepia-muted italic mb-6"></p>
+                <div class="flex justify-center gap-3">
+                    <button type="button" id="cancel-delete-btn"
+                        class="px-4 py-2 border border-zloto/60 text-sepia-muted hover:text-sepia font-cinzel text-xs uppercase tracking-wider rounded-sm transition-colors">
+                        Anuluj
+                    </button>
+                    <button type="button" id="confirm-delete-btn"
+                        class="px-5 py-2 bg-burgund hover:bg-burgund-dark text-pergamin font-cinzel text-xs uppercase tracking-wider rounded-sm border border-zloto/60 transition-colors">
+                        Usuń
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DANE I KONFIGURACJA ---
+        const STORAGE_KEYS = {
+            GOALS: 'regula_dnia_goals_v1',
+            COMPLETIONS: 'regula_dnia_completions_v1',
+            NOTES: 'regula_dnia_notes_v1'
+        };
+
+        // Łacińskie motta rotowane w zależności od dnia roku
+        const MOTTOS = [
+            { latin: 'Ora et labora', polish: '„Módl się i pracuj” — Reguła św. Benedykta' },
+            { latin: 'Ad maiorem Dei gloriam', polish: '„Na większą chwałę Bożą”' },
+            { latin: 'Memento mori', polish: '„Pamiętaj o śmierci”' },
+            { latin: 'Age quod agis', polish: '„Czyń dobrze to, co czynisz”' },
+            { latin: 'In te, Domine, speravi', polish: '„W Tobie, Panie, zaufałem”' },
+            { latin: 'Fiat voluntas Tua', polish: '„Bądź wola Twoja”' },
+            { latin: 'Carpe diem in Domino', polish: '„Wykorzystuj dzień w Panu”' }
+        ];
+
+        // Tradycyjne określenia dni tygodnia
+        const TRADITIONAL_DAYS = [
+            'Dominica (Dzień Pański)',
+            'Feria Secunda (Poniedziałek)',
+            'Feria Tertia (Wtorek)',
+            'Feria Quarta (Środa)',
+            'Feria Quinta (Czwartek)',
+            'Feria Sexta (Piątek — dzień pokuty)',
+            'Sabbatum (Sobota — dzień Matki Bożej)'
+        ];
+
+        // Domyślne cele przy pierwszym uruchomieniu
+        const DEFAULT_GOALS = [
+            { id: 'g1', title: 'Modlitwa poranna i ofiarowanie dnia', category: 'Modlitwa' },
+            { id: 'g2', title: 'Różaniec święty (przynajmniej jedna część)', category: 'Modlitwa' },
+            { id: 'g3', title: 'Czytanie duchowne lub Pismo Święte (15 min)', category: 'Modlitwa' },
+            { id: 'g4', title: 'Sumienne wypełnienie obowiązków stanu', category: 'Praca/Nauka' },
+            { id: 'g5', title: 'Drobne umartwienie lub powściągliwość', category: 'Umartwienie/Ciało' },
+            { id: 'g6', title: 'Wieczorny rachunek sumienia', category: 'Modlitwa' }
+        ];
+
+        // Kolory plakietek kategorii
+        const CATEGORY_STYLES = {
+            'Modlitwa': 'bg-burgund/10 text-burgund border-burgund/30',
+            'Praca/Nauka': 'bg-zloto/15 text-zloto-dark border-zloto/40',
+            'Uczynki miłosierdzia': 'bg-emerald-900/10 text-emerald-900 border-emerald-900/25',
+            'Umartwienie/Ciało': 'bg-stone-700/10 text-stone-800 border-stone-700/25',
+            'Inne': 'bg-sepia/10 text-sepia-muted border-sepia/20'
+        };
+
+        // --- STAN APLIKACJI ---
+        let currentDate = new Date();
+        let goals = [];
+        let completions = {}; // { 'YYYY-MM-DD': { 'goalId': true } }
+        let notes = {};       // { 'YYYY-MM-DD': 'treść notatki' }
+        let goalToDeleteId = null;
+
+        // --- FUNKCJE POMOCNICZE ---
+        function formatDateKey(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatDisplayDate(date) {
+            return date.toLocaleDateString('pl-PL', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        function getDayOfYear(date) {
+            const start = new Date(date.getFullYear(), 0, 0);
+            const diff = date - start;
+            const oneDay = 1000 * 60 * 60 * 24;
+            return Math.floor(diff / oneDay);
+        }
+
+        function loadData() {
+            try {
+                const storedGoals = localStorage.getItem(STORAGE_KEYS.GOALS);
+                goals = storedGoals ? JSON.parse(storedGoals) : [...DEFAULT_GOALS];
+
+                const storedCompletions = localStorage.getItem(STORAGE_KEYS.COMPLETIONS);
+                completions = storedCompletions ? JSON.parse(storedCompletions) : {};
+
+                const storedNotes = localStorage.getItem(STORAGE_KEYS.NOTES);
+                notes = storedNotes ? JSON.parse(storedNotes) : {};
+            } catch (e) {
+                console.error('Błąd odczytu z localStorage:', e);
+                goals = [...DEFAULT_GOALS];
+                completions = {};
+                notes = {};
+            }
+        }
+
+        function saveGoals() {
+            localStorage.setItem(STORAGE_KEYS.GOALS, JSON.stringify(goals));
+        }
+
+        function saveCompletions() {
+            localStorage.setItem(STORAGE_KEYS.COMPLETIONS, JSON.stringify(completions));
+        }
+
+        function saveNotes() {
+            localStorage.setItem(STORAGE_KEYS.NOTES, JSON.stringify(notes));
+        }
+
+        // --- RENDEROWANIE ---
+        function renderHeader() {
+            const dayIdx = getDayOfYear(currentDate);
+            const motto = MOTTOS[dayIdx % MOTTOS.length];
+            document.getElementById('motto-latin').textContent = motto.latin;
+            document.getElementById('motto-polish').textContent = motto.polish;
+
+            document.getElementById('current-date-display').textContent = formatDisplayDate(currentDate);
+            document.getElementById('liturgical-day-label').textContent = TRADITIONAL_DAYS[currentDate.getDay()];
+
+            const todayKey = formatDateKey(new Date());
+            const currentKey = formatDateKey(currentDate);
+            const todayBtn = document.getElementById('today-btn');
+            if (todayKey === currentKey) {
+                todayBtn.classList.add('opacity-40', 'pointer-events-none');
+                todayBtn.textContent = 'Dzisiaj';
+            } else {
+                todayBtn.classList.remove('opacity-40', 'pointer-events-none');
+                todayBtn.textContent = 'Powrót do dzisiejszego dnia';
+            }
+        }
+
+        function renderGoals() {
+            const dateKey = formatDateKey(currentDate);
+            const dayCompletions = completions[dateKey] || {};
+            const filterVal = document.getElementById('filter-category').value;
+
+            const listEl = document.getElementById('goals-list');
+            const emptyEl = document.getElementById('empty-state');
+            listEl.innerHTML = '';
+
+            const filteredGoals = filterVal === 'Wszystkie'
+                ? goals
+                : goals.filter(g => g.category === filterVal);
+
+            // Licznik postępu zawsze dla wszystkich celów danego dnia
+            const totalCount = goals.length;
+            const completedCount = goals.filter(g => dayCompletions[g.id]).length;
+            const percent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
+            document.getElementById('progress-text').textContent = `Wykonano ${completedCount} z ${totalCount} postanowień`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            if (filteredGoals.length === 0) {
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+            emptyEl.classList.add('hidden');
+
+            filteredGoals.forEach(goal => {
+                const isDone = Boolean(dayCompletions[goal.id]);
+                const badgeClass = CATEGORY_STYLES[goal.category] || CATEGORY_STYLES['Inne'];
+
+                const item = document.createElement('div');
+                item.className = `flex items-center justify-between gap-3 p-3 sm:p-4 rounded-sm border transition-all duration-200 animate-fade-in ${
+                    isDone 
+                        ? 'bg-pergamin-dark/50 border-zloto/40 opacity-85' 
+                        : 'bg-pergamin-card border-zloto/60 hover:border-burgund/60 shadow-sm'
+                }`;
+
+                item.innerHTML = `
+                    <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                        <button type="button" data-action="toggle" data-id="${goal.id}" aria-label="Oznacz jako wykonane"
+                            class="goal-check-btn w-8 h-8 flex-shrink-0 rounded-sm border flex items-center justify-center ${
+                                isDone 
+                                    ? 'bg-burgund border-burgund text-pergamin shadow-inner' 
+                                    : 'bg-pergamin border-zloto text-zloto/40 hover:border-burgund hover:text-burgund/70'
+                            }">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M10.75 3h2.5v6.75H20v2.5h-6.75V21h-2.5v-8.75H4v-2.5h6.75V3z"/>
+                            </svg>
+                        </button>
+
+                        <div class="min-w-0 flex-1 cursor-pointer" data-action="toggle" data-id="${goal.id}">
+                            <p class="text-base sm:text-lg leading-snug break-words ${isDone ? 'line-through text-sepia-muted' : 'text-sepia font-medium'}">
+                                ${escapeHtml(goal.title)}
+                            </p>
+                            <span class="inline-block mt-1 px-2 py-0.5 text-[11px] sm:text-xs font-cinzel border rounded-sm ${badgeClass}">
+                                ${escapeHtml(goal.category)}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+                        <button type="button" data-action="edit" data-id="${goal.id}" title="Edytuj"
+                            class="p-1.5 text-sepia-muted hover:text-burgund transition-colors rounded-sm">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+                            </svg>
+                        </button>
+                        <button type="button" data-action="delete" data-id="${goal.id}" title="Usuń"
+                            class="p-1.5 text-sepia-muted hover:text-burgund transition-colors rounded-sm">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        function renderNote() {
+            const dateKey = formatDateKey(currentDate);
+            const noteEl = document.getElementById('daily-note');
+            noteEl.value = notes[dateKey] || '';
+        }
+
+        function renderAll() {
+            renderHeader();
+            renderGoals();
+            renderNote();
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // --- OBSŁUGA ZDARZEŃ ---
+        document.getElementById('prev-day-btn').addEventListener('click', () => {
+            currentDate.setDate(currentDate.getDate() - 1);
+            renderAll();
+        });
+
+        document.getElementById('next-day-btn').addEventListener('click', () => {
+            currentDate.setDate(currentDate.getDate() + 1);
+            renderAll();
+        });
+
+        document.getElementById('today-btn').addEventListener('click', () => {
+            currentDate = new Date();
+            renderAll();
+        });
+
+        document.getElementById('filter-category').addEventListener('change', renderGoals);
+
+        // Dodawanie nowego celu
+        document.getElementById('add-goal-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const titleInput = document.getElementById('goal-title-input');
+            const categoryInput = document.getElementById('goal-category-input');
+            const title = titleInput.value.trim();
+
+            if (!title) return;
+
+            const newGoal = {
+                id: 'g_' + Date.now(),
+                title: title,
+                category: categoryInput.value
+            };
+
+            goals.push(newGoal);
+            saveGoals();
+            titleInput.value = '';
+            renderGoals();
+        });
+
+        // Akcje na liście (toggle, edycja, usuwanie)
+        document.getElementById('goals-list').addEventListener('click', (e) => {
+            const target = e.target.closest('[data-action]');
+            if (!target) return;
+
+            const action = target.getAttribute('data-action');
+            const id = target.getAttribute('data-id');
+
+            if (action === 'toggle') {
+                const dateKey = formatDateKey(currentDate);
+                if (!completions[dateKey]) completions[dateKey] = {};
+                completions[dateKey][id] = !completions[dateKey][id];
+                saveCompletions();
+                renderGoals();
+            } else if (action === 'edit') {
+                openEditModal(id);
+            } else if (action === 'delete') {
+                openDeleteModal(id);
+            }
+        });
+
+        // Notatka z automatycznym zapisem
+        let noteTimeout;
+        document.getElementById('daily-note').addEventListener('input', (e) => {
+            const dateKey = formatDateKey(currentDate);
+            notes[dateKey] = e.target.value;
+            saveNotes();
+
+            const statusEl = document.getElementById('note-save-status');
+            statusEl.classList.remove('opacity-0');
+            clearTimeout(noteTimeout);
+            noteTimeout = setTimeout(() => {
+                statusEl.classList.add('opacity-0');
+            }, 1500);
+        });
+
+        // Modal Edycji
+        function openEditModal(id) {
+            const goal = goals.find(g => g.id === id);
+            if (!goal) return;
+            document.getElementById('edit-goal-id').value = goal.id;
+            document.getElementById('edit-goal-title').value = goal.title;
+            document.getElementById('edit-goal-category').value = goal.category;
+            const modal = document.getElementById('edit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('edit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('cancel-edit-btn').addEventListener('click', closeEditModal);
+        document.getElementById('edit-goal-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('edit-goal-id').value;
+            const newTitle = document.getElementById('edit-goal-title').value.trim();
+            const newCat = document.getElementById('edit-goal-category').value;
+
+            const goal = goals.find(g => g.id === id);
+            if (goal && newTitle) {
+                goal.title = newTitle;
+                goal.category = newCat;
+                saveGoals();
+                renderGoals();
+            }
+            closeEditModal();
+        });
+
+        // Modal Usuwania
+        function openDeleteModal(id) {
+            const goal = goals.find(g => g.id === id);
+            if (!goal) return;
+            goalToDeleteId = id;
+            document.getElementById('delete-goal-name').textContent = `„${goal.title}”`;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteModal() {
+            goalToDeleteId = null;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('cancel-delete-btn').addEventListener('click', closeDeleteModal);
+        document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+            if (goalToDeleteId) {
+                goals = goals.filter(g => g.id !== goalToDeleteId);
+                saveGoals();
+                renderGoals();
+            }
+            closeDeleteModal();
+        });
+
+        // Zamykanie modali po kliknięciu w tło
+        ['edit-modal', 'delete-modal'].forEach(modalId => {
+            document.getElementById(modalId).addEventListener('click', (e) => {
+                if (e.target.id === modalId) {
+                    modalId === 'edit-modal' ? closeEditModal() : closeDeleteModal();
+                }
+            });
+        });
+
+        // --- INICJALIZACJA ---
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
